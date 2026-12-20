@@ -19,3 +19,7 @@ linux-file-magic.py unknown
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
+
+## Input notes
+
+Empty ZIP archives start with an end-of-central-directory record instead of a local file header. Both signatures are recognized.

@@ -15,6 +15,15 @@ class Cases(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout.strip(), expected)
 
+    def test_regression(self):
+        import tempfile
+        import zipfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'empty.zip'
+            with zipfile.ZipFile(path, 'w'):
+                pass
+            self.check([str(path)], '', str(path) + ' zip')
+
     def test_examples(self):
         self.check(['linux-file-magic.py'], '', 'linux-file-magic.py unknown')
         self.check(['missing.zz'], '', None)
