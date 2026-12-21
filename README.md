@@ -16,6 +16,20 @@ python3 linux-file-magic.py linux-file-magic.py
 linux-file-magic.py unknown
 ```
 
+## JSON Lines
+
+Write file signatures as newline-delimited JSON for use in scripts. The default text output stays unchanged.
+
+```sh
+python3 linux-file-magic.py --jsonl linux-file-magic.py
+```
+
+First output record
+
+```json
+{"path": "linux-file-magic.py", "format": "unknown"}
+```
+
 ## Test
 
 Run `python3 test_cli.py` to check the command line examples.
