@@ -24,6 +24,24 @@ class Cases(unittest.TestCase):
                 pass
             self.check([str(path)], '', str(path) + ' zip')
 
+    def test_input_boundaries(self):
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *[]], input='',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertTrue(result.stderr.strip())
+        self.assertEqual(result.stdout.strip(), '')
+        result = subprocess.run(
+            [sys.executable, SCRIPT, *['missing.zz', 'linux-file-magic.py']], input='',
+            capture_output=True, text=True, timeout=5,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertTrue(result.stderr.strip())
+        self.assertEqual(result.stdout.strip(), 'linux-file-magic.py unknown')
+
     def test_examples(self):
         self.check(['linux-file-magic.py'], '', 'linux-file-magic.py unknown')
         self.check(['missing.zz'], '', None)
